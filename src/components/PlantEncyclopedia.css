@@ -1,0 +1,162 @@
+.plant-encyclopedia {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #e8f5e9 0%, #a5d6a7 100%);
+  min-height: 100vh;
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(46, 125, 50, 0.3);
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30,10 Q50,0 70,10 Q90,20 80,40 Q70,60 50,70 Q30,60 20,40 Q10,20 30,10' fill='%234CAF50' fill-opacity='0.05'/%3E%3Cpath d='M40,20 Q60,10 80,20 Q90,30 85,45 Q80,60 60,65 Q40,60 30,45 Q20,30 40,20' fill='%234CAF50' fill-opacity='0.05'/%3E%3Cpath d='M20,30 Q35,25 50,30 Q65,35 60,50 Q55,65 40,60 Q25,55 20,40 Q15,25 20,30' fill='%234CAF50' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.plant-encyclopedia h1 {
+  text-align: center;
+  color: #2E7D32;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.plant-container {
+  display: flex;
+  gap: 20px;
+}
+
+.plant-list {
+  width: 200px;
+  height: 70vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.plant-item {
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.plant-item:hover {
+  background: #e0e0e0;
+  transform: translateX(5px) scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  z-index: 1;
+}
+
+.plant-item.active {
+  background: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+.plant-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.plant-gif-view {
+  height: 320px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.plant-gif-view img {
+  max-height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.stage-name {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2E7D32;
+}
+
+@keyframes growPlant {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.plant-svg-view circle, .plant-svg-view path {
+  animation: growPlant 0.8s ease-out forwards;
+}
+
+.plant-stages {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stage-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stage-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.stage-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.stage-btn.active {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.stage-info {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.stage-info h3 {
+  color: #2E7D32;
+  margin-top: 0;
+}
+
+@keyframes grow {
+  0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.plant-item, .stage-btn, .plant-svg-view {
+  animation: grow 0.5s ease-out forwards;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
